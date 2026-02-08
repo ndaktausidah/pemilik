@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Data Login Lengkap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.total { border-left-color: #3b82f6; }
+        .stat-card.mobile { border-left-color: #10b981; }
+        .stat-card.desktop { border-left-color: #8b5cf6; }
+        .stat-card.location { border-left-color: #f59e0b; }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        
+        .controls {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .data-table-container {
+            background: #1e293b;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #334155;
+        }
+        
+        th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #cbd5e1;
+        }
+        
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #334155;
+            vertical-align: top;
+        }
+        
+        tbody tr:hover {
+            background: #2d3748;
+        }
+        
+        .email-cell {
+            font-weight: 600;
+            color: #60a5fa;
+        }
+        
+        .time-cell {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        
+        .device-cell {
+            font-size: 13px;
+        }
+        
+        .device-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .mobile-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .desktop-badge {
+            background: rgba(139, 92, 246, 0.2);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .tablet-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .location-cell {
+            font-size: 13px;
+        }
+        
+        .map-link {
+            color: #60a5fa;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        
+        .map-link:hover {
+            text-decoration: underline;
+        }
+        
+        .action-cell {
+            text-align: center;
+        }
+        
+        .view-btn {
+            padding: 8px 16px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: #1e293b;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .detail-section {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-section h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .detail-label {
+            width: 200px;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+        
+        .json-viewer {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .data-table-container {
+                overflow-x: auto;
+            }
+            
+            table {
+                min-width: 800px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="font-size: 32px; margin-bottom: 10px;">
+                <i class="fas fa-database"></i> Admin Panel - Data Login Lengkap
+            </h1>
+            <p style="color: #cbd5e1; font-size: 16px;">
+                Monitoring semua data login: Email, Lokasi, Waktu, Device, Network, Browser
+            </p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <h3><i class="fas fa-users"></i> TOTAL LOGIN</h3>
+                <div class="number" id="totalLogins">0</div>
+            </div>
+            <div class="stat-card mobile">
+                <h3><i class="fas fa-mobile-alt"></i> MOBILE DEVICES</h3>
+                <div class="number" id="mobileCount">0</div>
+            </div>
+            <div class="stat-card desktop">
+                <h3><i class="fas fa-desktop"></i> DESKTOP DEVICES</h3>
+                <div class="number" id="desktopCount">0</div>
+            </div>
+            <div class="stat-card location">
+                <h3><i class="fas fa-map-marker-alt"></i> LOKASI TERDETEKSI</h3>
+                <div class="number" id="locationCount">0</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari berdasarkan email, device, lokasi...">
+            </div>
+            <button class="btn btn-primary" onclick="loadData()">
+                <i class="fas fa-sync-alt"></i> Refresh Data
+            </button>
+            <button class="btn btn-success" onclick="exportData()">
+                <i class="fas fa-file-export"></i> Export JSON
+            </button>
+            <button class="btn btn-warning" onclick="clearAllData()">
+                <i class="fas fa-trash"></i> Clear All Data
+            </button>
+            <button class="btn btn-danger" onclick="showRawData()">
+                <i class="fas fa-code"></i> View Raw Data
+            </button>
+        </div>
+        
+        <div class="data-table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th><i class="fas fa-envelope"></i> EMAIL</th>
+                        <th><i class="fas fa-clock"></i> WAKTU</th>
+                        <th><i class="fas fa-laptop"></i> DEVICE</th>
+                        <th><i class="fas fa-map-pin"></i> LOKASI</th>
+                        <th><i class="fas fa-network-wired"></i> NETWORK</th>
+                        <th><i class="fas fa-cog"></i> ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data akan diisi di sini -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; color: #64748b; font-size: 14px; padding: 20px;">
+            <p><i class="fas fa-info-circle"></i> Data auto-refresh setiap 30 detik</p>
+        </div>
+    </div>
+    
+    <!-- Modal untuk detail lengkap -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="modalContent">
+                <!-- Detail akan diisi di sini -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk raw data -->
+    <div class="modal" id="rawDataModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeRawModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 style="margin-bottom: 20px; color: #60a5fa;">
+                <i class="fas fa-code"></i> Raw Data JSON
+            </h2>
+            
+            <div class="json-viewer" id="rawDataContent">
+                <!-- Raw data akan diisi di sini -->
+            </div>
+            
+            <button class="btn btn-success" onclick="copyRawData()" style="margin-top: 20px;">
+                <i class="fas fa-copy"></i> Copy JSON
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let allData = [];
+        
+        // ===============================
+        // LOAD DATA DARI LOCALSTORAGE
+        // ===============================
+        function loadData() {
+            try {
+                // Load dari localStorage
+                const logs = JSON.parse(localStorage.getItem('bni_login_logs') || '[]');
+                allData = logs;
+                
+                // Update statistics
+                updateStatistics(allData);
+                
+                // Update table
+                updateTable(allData);
+                
+                console.log(`Data loaded: ${allData.length} records`);
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError('Gagal memuat data');
+            }
+        }
+        
+        // ===============================
+        // UPDATE STATISTICS
+        // ===============================
+        function updateStatistics(data) {
+            const total = data.length;
+            const mobileCount = data.filter(d => d.device.isMobile).length;
+            const desktopCount = data.filter(d => d.device.isDesktop).length;
+            const locationCount = data.filter(d => d.location?.coordinates).length;
+            
+            document.getElementById('totalLogins').textContent = total;
+            document.getElementById('mobileCount').textContent = mobileCount;
+            document.getElementById('desktopCount').textContent = desktopCount;
+            document.getElementById('locationCount').textContent = locationCount;
+        }
+        
+        // ===============================
+        // UPDATE TABLE
+        // ===============================
+        function updateTable(data) {
+            const tbody = document.getElementById('tableBody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 60px; color: #94a3b8;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Belum ada data login</h3>
+                            <p>Data akan muncul setelah user login di website</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Urutkan dari terbaru ke terlama
+            const sortedData = [...data].reverse();
+            
+            let html = '';
+            
+            sortedData.forEach((item, index) => {
+                // Format waktu
+                const time = new Date(item.timestamp).toLocaleString('id-ID');
+                const timeAgo = getTimeAgo(item.timestamp);
+                
+                // Device info
+                const deviceType = item.device.deviceType;
+                const os = item.device.operatingSystem;
+                const browser = item.browser.name;
+                
+                // Device badge
+                let deviceBadge = '';
+                if (deviceType === 'Mobile') {
+                    deviceBadge = '<span class="device-badge mobile-badge">📱 Mobile</span>';
+                } else if (deviceType === 'Tablet') {
+                    deviceBadge = '<span class="device-badge tablet-badge">📟 Tablet</span>';
+                } else {
+                    deviceBadge = '<span class="device-badge desktop-badge">💻 Desktop</span>';
+                }
+                
+                // Location info
+                let locationHtml = '<span style="color: #94a3b8;">No GPS</span>';
+                if (item.location?.coordinates) {
+                    const lat = item.location.coordinates.latitude.toFixed(6);
+                    const lng = item.location.coordinates.longitude.toFixed(6);
+                    const accuracy = Math.round(item.location.coordinates.accuracy);
+                    
+                    locationHtml = `
+                        <div>
+                            <div>${lat}, ${lng}</div>
+                            <div style="font-size: 11px; color: #94a3b8;">
+                                Akurasi: ${accuracy}m
+                            </div>
+                            <a href="https://maps.google.com/?q=${lat},${lng}" 
+                               target="_blank" 
+                               class="map-link">
+                                <i class="fas fa-external-link-alt"></i> Lihat di Google Maps
+                            </a>
+                        </div>
+                    `;
+                }
+                
+                // Network info
+                let networkHtml = '<span style="color: #94a3b8;">No data</span>';
+                if (item.network?.ipAddress && item.network.ipAddress !== 'unknown') {
+                    networkHtml = `
+                        <div>
+                            <div><strong>IP:</strong> ${item.network.ipAddress}</div>
+                            ${item.network.city ? 
+                                `<div style="font-size: 11px; color: #94a3b8;">
+                                    ${item.network.city}, ${item.network.country || ''}
+                                </div>` : 
+                                ''
+                            }
+                        </div>
+                    `;
+                }
+                
+                html += `
+                    <tr>
+                        <td style="color: #94a3b8;">${index + 1}</td>
+                        <td>
+                            <div class="email-cell">${item.email}</div>
+                        </td>
+                        <td>
+                            <div class="time-cell">${time}</div>
+                            <div style="font-size: 11px; color: #64748b;">${timeAgo}</div>
+                        </td>
+                        <td class="device-cell">
+                            ${deviceBadge}
+                            <div style="margin-top: 5px;">
+                                <div>${os}</div>
+                                <div style="font-size: 11px; color: #94a3b8;">${browser}</div>
+                            </div>
+                        </td>
+                        <td class="location-cell">${locationHtml}</td>
+                        <td>${networkHtml}</td>
+                        <td class="action-cell">
+                            <button class="view-btn" onclick="viewDetails(${index})">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+        
+        // ===============================
+        // VIEW DETAILS MODAL
+        // ===============================
+        function viewDetails(index) {
+            const item = [...allData].reverse()[index];
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+            
+            let html = `
+                <h2 style="color: #60a5fa; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-info-circle"></i> Detail Lengkap Login
+                </h2>
+                
+                <!-- 1. EMAIL & WAKTU -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-user"></i> IDENTITAS & WAKTU</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${item.email}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Waktu Login</div>
+                        <div class="detail-value">${new Date(item.timestamp).toLocaleString('id-ID')}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Timezone</div>
+                        <div class="detail-value">${item.timezone}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Local Time</div>
+                        <div class="detail-value">${item.localTime}</div>
+                    </div>
+                </div>
+                
+                <!-- 2. DEVICE INFO -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-laptop"></i> INFORMASI DEVICE</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Device Type</div>
+                        <div class="detail-value">
+                            ${item.device.deviceType} 
+                            ${item.device.isMobile ? '(Mobile)' : ''}
+                            ${item.device.isTablet ? '(Tablet)' : ''}
+                            ${item.device.isDesktop ? '(Desktop)' : ''}
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Operating System</div>
+                        <div class="detail-value">${item.device.operatingSystem}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Platform</div>
+                        <div class="detail-value">${item.device.platform}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Screen Resolution</div>
+                        <div class="detail-value">${item.device.screen.width} × ${item.device.screen.height}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Viewport Size</div>
+                        <div class="detail-value">${item.device.viewport.width} × ${item.device.viewport.height}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Device Memory</div>
+                        <div class="detail-value">${item.device.hardware.deviceMemory} GB</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">CPU Cores</div>
+                        <div class="detail-value">${item.device.hardware.cpuCores}</div>
+                    </div>
+                </div>
+                
+                <!-- 3. BROWSER INFO -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-globe"></i> INFORMASI BROWSER</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Browser</div>
+                        <div class="detail-value">${item.browser.name} ${item.browser.version}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Language</div>
+                        <div class="detail-value">${item.device.language}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">WebView/In-App</div>
+                        <div class="detail-value">
+                            ${item.browser.isWebView ? '✅ Ya' : '❌ Tidak'}
+                            ${item.browser.isFacebookBrowser ? ' (Facebook Browser)' : ''}
+                            ${item.browser.isInstagramBrowser ? ' (Instagram Browser)' : ''}
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">User Agent</div>
+                        <div class="detail-value" style="font-family: monospace; font-size: 11px; word-break: break-all;">
+                            ${item.device.userAgent}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            <!-- 4. LOCATION INFO -->
+            if (item.location?.coordinates) {
+                html += `
+                    <div class="detail-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> INFORMASI LOKASI</h3>
+                        <div class="detail-row">
+                            <div class="detail-label">Koordinat</div>
+                            <div class="detail-value">
+                                ${item.location.coordinates.latitude.toFixed(6)}, 
+                                ${item.location.coordinates.longitude.toFixed(6)}
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Akurasi</div>
+                            <div class="detail-value">${Math.round(item.location.coordinates.accuracy)} meter</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Altitude</div>
+                            <div class="detail-value">
+                                ${item.location.coordinates.altitude ? 
+                                    `${item.location.coordinates.altitude.toFixed(1)} m` : 
+                                    'Tidak tersedia'
+                                }
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Heading</div>
+                            <div class="detail-value">
+                                ${item.location.coordinates.heading ? 
+                                    `${item.location.coordinates.heading}°` : 
+                                    'Tidak tersedia'
+                                }
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Speed</div>
+                            <div class="detail-value">
+                                ${item.location.coordinates.speed ? 
+                                    `${item.location.coordinates.speed.toFixed(1)} m/s` : 
+                                    'Tidak tersedia'
+                                }
+                            </div>
+                        </div>
+                `;
+                
+                if (item.location.address) {
+                    html += `
+                        <div class="detail-row">
+                            <div class="detail-label">Alamat</div>
+                            <div class="detail-value">${item.location.address.fullAddress}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Kota</div>
+                            <div class="detail-value">${item.location.address.city || '-'}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Negara</div>
+                            <div class="detail-value">${item.location.address.country || '-'}</div>
+                        </div>
+                    `;
+                }
+                
+                html += `
+                        <div class="detail-row">
+                            <div class="detail-label">Google Maps</div>
+                            <div class="detail-value">
+                                <a href="https://maps.google.com/?q=${item.location.coordinates.latitude},${item.location.coordinates.longitude}" 
+                                   target="_blank" 
+                                   class="map-link" 
+                                   style="color: #60a5fa; text-decoration: none; font-weight: 600;">
+                                    <i class="fas fa-external-link-alt"></i> Buka di Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            <!-- 5. NETWORK INFO -->
+            html += `
+                <div class="detail-section">
+                    <h3><i class="fas fa-network-wired"></i> INFORMASI JARINGAN</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">IP Address</div>
+                        <div class="detail-value">${item.network.ipAddress || 'Tidak tersedia'}</div>
+                    </div>
+            `;
+            
+            if (item.network.isp) {
+                html += `
+                    <div class="detail-row">
+                        <div class="detail-label">ISP / Provider</div>
+                        <div class="detail-value">${item.network.isp}</div>
+                    </div>
+                `;
+            }
+            
+            if (item.network.city) {
+                html += `
+                    <div class="detail-row">
+                        <div class="detail-label">Lokasi IP</div>
+                        <div class="detail-value">
+                            ${item.network.city || ''}
+                            ${item.network.region ? `, ${item.network.region}` : ''}
+                            ${item.network.country ? `, ${item.network.country}` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (item.network.connection) {
+                html += `
+                    <div class="detail-row">
+                        <div class="detail-label">Tipe Koneksi</div>
+                        <div class="detail-value">${item.network.connection.effectiveType || '-'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Latensi (RTT)</div>
+                        <div class="detail-value">${item.network.connection.rtt || '-'} ms</div>
+                    </div>
+                `;
+            }
+            
+            html += `
+                </div>
+                
+                <!-- 6. PAGE INFO -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-file-alt"></i> INFORMASI HALAMAN</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">URL Halaman</div>
+                        <div class="detail-value">${item.pageInfo.url}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Referrer</div>
+                        <div class="detail-value">${item.pageInfo.referrer}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Page Title</div>
+                        <div class="detail-value">${item.pageInfo.title}</div>
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+            modal.style.display = 'block';
+        }
+        
+        // ===============================
+        // UTILITY FUNCTIONS
+        // ===============================
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const past = new Date(timestamp);
+            const diff = Math.floor((now - past) / 1000);
+            
+            if (diff < 60) return `${diff} detik yang lalu`;
+            if (diff < 3600) return `${Math.floor(diff / 60)} menit yang lalu`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)} jam yang lalu`;
+            return `${Math.floor(diff / 86400)} hari yang lalu`;
+        }
+        
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+        
+        function closeRawModal() {
+            document.getElementById('rawDataModal').style.display = 'none';
+        }
+        
+        function showError(message) {
+            alert('Error: ' + message);
+        }
+        
+        // ===============================
+        // EXPORT DATA
+        // ===============================
+        function exportData() {
+            if (allData.length === 0) {
+                alert('Tidak ada data untuk diexport');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `login_data_${new Date().toISOString().split('T')[0]}_${allData.length}_records.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        
+        // ===============================
+        // CLEAR ALL DATA
+        // ===============================
+        function clearAllData() {
+            if (confirm('Yakin ingin menghapus SEMUA data login? Tindakan ini tidak dapat dibatalkan.')) {
+                localStorage.removeItem('bni_login_logs');
+                allData = [];
+                loadData();
+                alert('Semua data berhasil dihapus');
+            }
+        }
+        
+        // ===============================
+        // SEARCH FUNCTIONALITY
+        // ===============================
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                updateTable(allData);
+                return;
+            }
+            
+            const filteredData = allData.filter(item => {
+                return (
+                    item.email.toLowerCase().includes(searchTerm) ||
+                    item.device.operatingSystem.toLowerCase().includes(searchTerm) ||
+                    item.browser.name.toLowerCase().includes(searchTerm) ||
+                    (item.network.ipAddress && item.network.ipAddress.toLowerCase().includes(searchTerm)) ||
+                    (item.location?.address?.city && item.location.address.city.toLowerCase().includes(searchTerm))
+                );
+            });
+            
+            updateTable(filteredData);
+        });
+        
+        // ===============================
+        // SHOW RAW DATA
+        // ===============================
+        function showRawData() {
+            if (allData.length === 0) {
+                alert('Tidak ada data untuk ditampilkan');
+                return;
+            }
+            
+            const rawData = JSON.stringify(allData, null, 2);
+            document.getElementById('rawDataContent').textContent = rawData;
+            document.getElementById('rawDataModal').style.display = 'block';
+        }
+        
+        function copyRawData() {
+            const rawData = JSON.stringify(allData, null, 2);
+            navigator.clipboard.writeText(rawData)
+                .then(() => alert('Data JSON berhasil disalin ke clipboard!'))
+                .catch(() => alert('Gagal menyalin data'));
+        }
+        
+        // ===============================
+        // AUTO-REFRESH & INIT
+        // ===============================
+        // Auto-refresh setiap 30 detik
+        setInterval(loadData, 30000);
+        
+        // Load data saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            console.log('Admin Panel Loaded');
+            console.log('Collecting: Email, Time, Location, Device, Network, Browser info');
+        });
+        
+        // Close modal dengan ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeRawModal();
+            }
+        });
+    </script>
+</body>
+</html>
